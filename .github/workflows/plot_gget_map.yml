@@ -1,13 +1,8 @@
 name: plot_gget_map
+# The map is frozen at December 9, 2026 (see README), so it no longer runs on a
+# schedule or on pushes. It can still be run by hand from the Actions tab.
 on:
-  schedule:
-    - cron: "0 16 * * *"
-  push:
-    branches:
-    - main
-  pull_request:
-    branches:
-    - main
+  workflow_dispatch:
 
 jobs:
   build:
