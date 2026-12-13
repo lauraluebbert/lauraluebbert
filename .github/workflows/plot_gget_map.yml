@@ -5,10 +5,14 @@ on:
   push:
     branches:
     - main
+  pull_request:
+    branches:
+    - main
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to Ubuntu 26.04, which has no Python 3.8 build.
+    runs-on: ubuntu-24.04
 
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
@@ -35,6 +39,7 @@ jobs:
         run: python map_gget_users.py ${{ secrets.GGET_PROPERTY_ID }} ${{ secrets.FERNET_KEY }}
       
       - name: Commit and push new plot
+        if: github.event_name != 'pull_request'
         run: |-
           git config user.name "Plot from CI"
           git config user.email ""
