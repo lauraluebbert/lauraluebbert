@@ -1,7 +1,8 @@
-google-analytics-data==0.16.0
-country-converter==0.8.0
-geopandas==0.12.2
-fiona==1.9.6
-matplotlib
-pandas
-cryptography==42.0.4
+google-analytics-data==0.23.3
+country-converter==1.4
+geopandas==1.2.1
+pyogrio==0.13.0
+matplotlib==3.11.2
+pandas==3.1.2
+numpy==2.5.5
+cryptography==51.0.1

@@ -85,7 +85,11 @@ def plot_gget_user(property_id):
     df = get_GA_data(property_id)
 
     # Load world dataframe
-    world = geopandas.read_file(geopandas.datasets.get_path("naturalearth_lowres"))
+    # geopandas 1.0 removed its bundled datasets, so the same Natural Earth
+    # low-res countries file (copied from geopandas 0.12.2) is kept in this repo
+    world = geopandas.read_file(
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "naturalearth_lowres", "naturalearth_lowres.shp")
+    )
 
     # Drop Antarctica because it takes up a lot of space on the map
     world = world[(world.pop_est > 0) & (world.name != "Antarctica")]
@@ -94,7 +98,8 @@ def plot_gget_user(property_id):
     df["iso_a3"] = coco.convert(df["country"].values, to="ISO3")
 
     # Add user counts to world data frame and replace NaNs with 0s
-    world = pd.merge(world, df, how="left", on="iso_a3").fillna(0)
+    world = pd.merge(world, df, how="left", on="iso_a3")
+    world["user_count"] = world["user_count"].fillna(0)
     world["user_count"] = world["user_count"].astype(int)
 
     # Uncomment for country name labels

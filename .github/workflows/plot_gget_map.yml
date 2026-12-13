@@ -11,17 +11,16 @@ on:
 
 jobs:
   build:
-    # Pinned: ubuntu-latest moved to Ubuntu 26.04, which has no Python 3.8 build.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
 
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
         
       - name: Setup python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.8'
+          python-version: '3.12'
         
       - uses: actions/cache@v4
         name: Configure pip caching
@@ -38,6 +37,13 @@ jobs:
       - name: Execute Python code
         run: python map_gget_users.py ${{ secrets.GGET_PROPERTY_ID }} ${{ secrets.FERNET_KEY }}
       
+      - name: Upload plot for review
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gget_user_map
+          path: gget_user_map.png
+
       - name: Commit and push new plot
         if: github.event_name != 'pull_request'
         run: |-
