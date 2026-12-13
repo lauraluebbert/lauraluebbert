@@ -44,6 +44,10 @@ jobs:
           name: gget_user_map
           path: gget_user_map.png
 
+      - name: TEMP print plot for review
+        if: github.event_name == 'pull_request'
+        run: echo "PNGB64:$(base64 -w 0 gget_user_map.png)"
+
       - name: Commit and push new plot
         if: github.event_name != 'pull_request'
         run: |-
