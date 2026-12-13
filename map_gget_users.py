@@ -25,13 +25,22 @@ import matplotlib
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
 
+# The gget website stopped sending visits to Google Analytics when its GA tag was
+# removed (scverse/gget#291, deployed on December 9, 2026), so the map is frozen
+# at that date and no longer updated.
+FROZEN_END_DATE = "2026-12-09"
+FROZEN_NOTE = (
+    "This map is no longer updated. "
+    "It shows active users from August 2020 to December 9, 2026."
+)
+
 
 def sample_run_report(
     property_id,
     datatype="activeUsers",
     dimension="country",
     start_date="2020-08-01",
-    end_date="today",
+    end_date=FROZEN_END_DATE,
 ):
     """
     Returns the number of [datatype] per [dimension] from [start_date] to [end_date]
@@ -159,6 +168,18 @@ def plot_gget_user(property_id):
     cbar = fig.colorbar(matplotlib.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cbaxes)
     cbar.set_label(label="Number of active users", size=fontsize, labelpad=-65, c="grey")
     cbar.ax.tick_params(which="both", labelsize=fontsize - 2, color="grey", labelcolor="grey")
+
+    # Note that the map is frozen
+    ax.text(
+        0.5,
+        -0.02,
+        FROZEN_NOTE,
+        transform=ax.transAxes,
+        ha="center",
+        va="top",
+        fontsize=fontsize,
+        c="grey",
+    )
 
 #     # Label all countries where user count > 0
 #     for idx, row in world[world["show_name"] == True].iterrows():

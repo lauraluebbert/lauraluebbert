@@ -8,7 +8,7 @@
 ![alt text](https://github.com/lauraluebbert/lauraluebbert/raw/main/gget_user_map.png)
 
 <p align="center">
-Map automatically updates every day at 16:00 UTC.
+This map is no longer updated. It shows active users from August 2020 to December 9, 2026, when the gget website stopped using Google Analytics.
 </p>
 
 Programs used to generate this map:<br>
